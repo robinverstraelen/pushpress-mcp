@@ -1,0 +1,29 @@
+{
+  "name": "pushpress-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the PushPress member API: class schedule, booking and attendees.",
+  "type": "module",
+  "bin": {
+    "pushpress-mcp": "dist/main.js"
+  },
+  "files": [
+    "dist",
+    "operations.graphql"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}
