@@ -19,23 +19,43 @@ node dist/main.js login
 
 On a server, set `PUSHPRESS_EMAIL` and `PUSHPRESS_PASSWORD` instead. The server then logs in again by itself when the token expires. `.env.example` lists every setting.
 
-## Connect Grok Bot
+## Host it for Grok Bot
 
-Grok Bot runs in the cloud, so it needs a public HTTPS address.
+Grok Bot runs in the cloud, so it needs an HTTPS address it can reach. Anyone with the access token can book and cancel classes as you. Treat it like a password.
 
-1. Create an access token with `openssl rand -hex 32`.
-2. Run the server on a host with HTTPS in front of it. Set `MCP_AUTH_TOKEN` to the access token, and set your PushPress email and password.
+### On a Mac, over Tailscale
+
+Use this when Grok Bot has joined your tailnet. Nothing is exposed to the internet.
+
+1. Copy `.env.example` to `~/.config/pushpress-mcp/server.env`. Fill in your PushPress email and password, and set `MCP_AUTH_TOKEN` to the output of `openssl rand -hex 32`.
+2. Install the login service. Run the same command again to deploy a new version.
 
    ```bash
-   docker build -t pushpress-mcp .
-   docker run -p 8787:8787 --env-file .env -e HOST=0.0.0.0 pushpress-mcp
+   scripts/install-macos-service.sh
    ```
 
-3. In Grok Bot, open **Connect apps** and select **Add a custom connector**.
-4. Enter `https://<your-host>/mcp` as the server URL.
-5. Add the header `Authorization` with the value `Bearer <access token>`.
+3. Publish it on your tailnet.
 
-Anyone with the access token can book and cancel classes as you. Treat it like a password.
+   ```bash
+   tailscale serve --bg --https=8443 http://127.0.0.1:8787
+   ```
+
+The server URL is `https://<mac-name>.<tailnet>.ts.net:8443/mcp`. The log is `~/Library/Logs/pushpress-mcp.log`.
+
+### In a container
+
+Run this behind a reverse proxy that provides HTTPS.
+
+```bash
+docker build -t pushpress-mcp .
+docker run -p 8787:8787 --env-file .env -e HOST=0.0.0.0 pushpress-mcp
+```
+
+### Add it to Grok Bot
+
+1. Open **Connect apps** and select **Add a custom connector**.
+2. Enter the server URL.
+3. Add the header `Authorization` with the value `Bearer <access token>`.
 
 ## Connect a local client
 
