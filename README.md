@@ -37,10 +37,10 @@ Use this when Grok Bot has joined your tailnet. Nothing is exposed to the intern
 3. Publish it on your tailnet.
 
    ```bash
-   tailscale serve --bg --https=8443 http://127.0.0.1:8787
+   tailscale serve --bg --https=8443 --set-path=/pushpress http://127.0.0.1:8787
    ```
 
-The server URL is `https://<mac-name>.<tailnet>.ts.net:8443/mcp`. The log is `~/Library/Logs/pushpress-mcp.log`.
+The server URL is `https://<mac-name>.<tailnet>.ts.net:8443/pushpress/mcp`. To host another MCP server on the same Mac, give it its own local port and its own `--set-path`. The log is `~/Library/Logs/pushpress-mcp.log`.
 
 ### In a container
 
