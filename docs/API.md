@@ -1,6 +1,6 @@
 # PushPress member API
 
-This page describes the undocumented API behind PushPress member apps, including white-label apps such as CF Super7. Everything here comes from PushPress's own web client, `https://members.pushpress.com/main.dart.js`, or from read-only calls with a real CF Super7 member account on 2026-12-28. PushPress can change it without notice.
+This page describes the undocumented API behind PushPress member apps, including white-label apps such as CF Super7. Everything here comes from PushPress's own web client, `https://members.pushpress.com/main.dart.js`, or from calls with a real CF Super7 member account on 2026-12-28. Those calls were reads, plus one class booked and cancelled. Waitlist, check-in and score logging have not been run against the live API. PushPress can change it without notice.
 
 A white-label app is the standard backend with one gym preselected. The CF Super7 login returns a single gym with `subdomain: "cfsuper7"`.
 
