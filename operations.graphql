@@ -1,0 +1,1789 @@
+mutation AcceptEula($version: Float!) {
+  response: acceptEula(acceptEulaInput: {version: $version}) {
+    success
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation BookAppointment($userUuid: String!, $appointmentTypeUuid: String!, $startTime: DateTime!, $endTime: DateTime!, $staffUuid: String) {
+  booking: bookUserAppointment(appointmentUserBookInput: {userUuid: $userUuid, appointmentTypeUuid: $appointmentTypeUuid, startTime: $startTime, endTime: $endTime, staffUuid: $staffUuid}) {
+    uuid
+    staffUuid
+    startTime
+    endTime
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation CancelAppointment($appointmentUuid: ID!) {
+  response: cancelAppointmentSchedule(input: {appointmentScheduleItemUuid: $appointmentUuid, emailCustomer: null, emailStaff: null, keepCredit: null})
+  __typename
+}
+
+# ---
+
+mutation CancelReservation($reservationId: String!) {
+  cancelReservation(cancelReservationInput: {reservationId: $reservationId}) {
+    uuid
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation CheckIn($reservationId: String!, $source: String) {
+  checkin(checkinInput: {reservationId: $reservationId, source: $source}) {
+    uuid
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation CheckInToAppointment($appointmentUuid: String!) {
+  response: checkinUserAppointment(appointmentUserCheckinInput: {appointmentScheduleUuid: $appointmentUuid}) {
+    success
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation CreateReservation($clientUserUuid: String!, $calendarItemUuid: String!, $subscriptionUuid: String!, $source: String) {
+  createReservation(createReservationInput: {clientUserUuid: $clientUserUuid, calendarItemUuid: $calendarItemUuid, subscriptionUuid: $subscriptionUuid, source: $source}) {
+    uuid
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation EmailAttendance($userUuid: String!, $startDate: String!, $endDate: String!, $email: String!) {
+  emailAttendance(emailAttendanceInput: {userUuid: $userUuid, startDate: $startDate, endDate: $endDate, email: $email})
+  __typename
+}
+
+# ---
+
+mutation JoinWaitlist($clientUserUuid: String!, $calendarItemUuid: String!, $subscriptionUuid: String!, $waitlistExpirationMins: Float!) {
+  joinWaitlist(joinWaitlistInput: {clientUserUuid: $clientUserUuid, calendarItemUuid: $calendarItemUuid, subscriptionUuid: $subscriptionUuid, waitlistExpirationMins: $waitlistExpirationMins}) {
+    uuid
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation PurchaseAppointmentPackage($packageUuid: String!, $billingUuid: String, $userUuid: String!) {
+  purchase: purchaseUserAppointmentPackage(input: {appointmentPackageUuid: $packageUuid, billingUuid: $billingUuid, userUuid: $userUuid}) {
+    uuid
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation RemoveFromWaitlist($reservationId: String!) {
+  removeFromWaitlist(removeFromWaitlistInput: {reservationId: $reservationId}) {
+    uuid
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation RemovePrimaryImage($userUuid: String) {
+  removePrimaryImage(removePrimaryImageInput: {userUuid: $userUuid}) {
+    success
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation RescheduleAppointment($appointmentUuid: ID!, $startTime: DateTime!, $endTime: DateTime!, $staffUuid: String!) {
+  schedule: rescheduleUserAppointment(input: {appointmentScheduleItemUuid: $appointmentUuid, startTime: $startTime, endTime: $endTime, staffId: $staffUuid}) {
+    uuid
+    staff {
+      uuid
+      __typename
+    }
+    rawStartTime: startTime
+    rawEndTime: endTime
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation UpdateAccount($userUuid: String!, $username: String, $email: String, $password: String) {
+  updateProfile(updateProfileInput: {userUuid: $userUuid, username: $username, email: $email, password: $password}) {
+    userUuid
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation UpdateImage($userUuid: String!, $base64Image: String) {
+  updateImage(updateImageInput: {userUuid: $userUuid, base64Image: $base64Image}) {
+    url
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation UpdateProfile($userUuid: String!, $firstName: String, $lastName: String, $gender: string, $birthday: Date, $phone: Float, $address1: String, $address2: String, $city: String, $state: String, $country: String, $postalCode: String, $emergencyPhone: Float, $emergencyName: String, $emergencyRelationship: String) {
+  updateProfile(updateProfileInput: {userUuid: $userUuid, firstName: $firstName, lastName: $lastName, gender: $gender, birthday: $birthday, phone: $phone, address1: $address1, address2: $address2, city: $city, state: $state, country: $country, postalCode: $postalCode, emergencyPhone: $emergencyPhone, emergencyName: $emergencyName, emergencyRelationship: $emergencyRelationship}) {
+    firstName
+    lastName
+    birthday
+    phone
+    address1
+    address2
+    city
+    state
+    gender
+    postalCode
+    country
+    emergencyName
+    emergencyPhone
+    emergencyRelationship
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation UpdateRetailPin($pin: String!) {
+  updateRetailPin(updateRetailPinInput: {retailPin: $pin}) {
+    message
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation UpdateWorkoutUserSettings($key: String!, $value: String!) {
+  updateWorkoutUserSettings(updateWorkoutUserSettingsInput: {key: $key, value: $value, configurationType: USER}) {
+    success
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation WorkoutAddComment($entityId: String!, $comment: String!, $base64Image: String) {
+  workoutAddComment(workoutAddCommentInput: {entityId: $entityId, comment: $comment, base64Image: $base64Image}) {
+    ...WorkoutComment
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation WorkoutDeleteComment($id: String!) {
+  workoutDeleteComment(workoutDeleteCommentInput: {id: $id}) {
+    success
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation WorkoutDeleteScore($scoreId: Float!) {
+  workoutDeleteScore(workoutDeleteScoreInput: {scoreId: $scoreId}) {
+    success
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation WorkoutLikeComment($commentId: String!) {
+  workoutLikeComment(workoutLikeCommentInput: {commentId: $commentId}) {
+    success
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation WorkoutLikeScore($scoreId: String!) {
+  operationReport: workoutLikeScore(workoutLikeScoreInput: {scoreId: $scoreId}) {
+    wasSuccessful: success
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+mutation WorkoutLogScore($workoutUid: String, $workoutPartUid: String!, $sets: [LogScoreSetsInput!]!, $athleteComment: String!, $division: String!, $classTypeId: Float, $date: String) {
+  workoutLogScore(workoutLogScoreInput: {workoutUid: $workoutUid, workoutPartUid: $workoutPartUid, sets: $sets, athleteComment: $athleteComment, division: $division, classTypeId: $classTypeId, date: $date}) {
+    ...WorkoutScore
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutScore on WorkoutLogScore {
+  id
+  division
+  rawDate: date
+  classTypeId
+  athleteDisplayName
+  athleteImageUri
+  rawUnit: unit
+  primaryScore
+  secondaryScore
+  athleteComment
+  mine
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  comments {
+    ...WorkoutComment
+    __typename
+  }
+  sets {
+    ...WorkoutSet
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutSet on LogScoreSets {
+  primaryScore
+  secondaryScore
+  __typename
+}
+
+# ---
+
+mutation WorkoutUpdateComment($id: String!, $comment: String!, $base64Image: String) {
+  workoutUpdateComment(workoutUpdateCommentInput: {id: $id, comment: $comment, base64Image: $base64Image}) {
+    ...WorkoutComment
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query AppointmentCreditCounts($userUuid: ID!) {
+  counts: getUserAppointmentCreditsCount(input: {userUuid: $userUuid}) {
+    appointmentTypeUuid
+    count
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query AppointmentHistory($userUuid: String!) {
+  history: getUserAppointmentHistory(getUserAppointmentHistoryInput: {userUuid: $userUuid}) {
+    uuid
+    rawStartTime: startTime
+    rawEndTime: endTime
+    eventStatus
+    staff {
+      ...AppointmentTypeStaffFragment
+      __typename
+    }
+    type: appointmentType {
+      ...AppointmentTypeFragment
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+fragment AppointmentTypeStaffFragment on User {
+  uuid
+  firstName
+  lastName
+  primaryImage
+  __typename
+}
+
+fragment AppointmentTypeFragment on AppointmentType {
+  uuid
+  name
+  duration
+  lateCancel
+  availability {
+    dayOfTheWeek
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query AppointmentPackageInvoicePreview($packageUuid: String!, $billingUuid: String) {
+  preview: getInvoicePreviewForAppointmentPackage(getInvoicePreviewForAppointmentPackageInput: {appointmentPackageUuid: $packageUuid, billingUuid: $billingUuid}) {
+    total
+    subtotal
+    discount {
+      rate
+      amount
+      type
+      __typename
+    }
+    tax {
+      rate
+      amount
+      __typename
+    }
+    fees {
+      type: code
+      rate
+      amount: fee
+      name: description
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query AppointmentPackages {
+  packages: getAppointmentPackages {
+    uuid
+    name
+    description
+    longDescription
+    hasTax
+    availableOnMemberApp
+    rawTaxRatePercentage: taxPrice
+    discount {
+      type: discountType
+      value: discountValue
+      __typename
+    }
+    isFree
+    packagePrice
+    numberOfSessions
+    appointmentType {
+      uuid
+      name
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query AppointmentTypeItem($appointmentTypeUuid: String!) {
+  item: getAppointmentTypeItem(uuid: $appointmentTypeUuid) {
+    staff {
+      userUuid
+      firstName
+      lastName
+      primaryImage
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query AppointmentTypeSchedule($appointmentTypeUuid: String!, $date: DateTime!, $staffUuid: String) {
+  slots: getAppointmentTypeSchedule(input: {appointmentTypeUuid: $appointmentTypeUuid, date: $date, staffUuid: $staffUuid}) {
+    rawStartTime: startTime
+    rawEndTime: endTime
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query AppointmentTypes {
+  types: getAppointmentTypes {
+    ...AppointmentTypeFragment
+    __typename
+  }
+  __typename
+}
+
+fragment AppointmentTypeFragment on AppointmentType {
+  uuid
+  name
+  duration
+  lateCancel
+  availability {
+    dayOfTheWeek
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query BenchmarkTypes {
+  benchmarkTypes: benchmarkTypes {
+    key
+    displayName
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetAttendanceStats($userUuid: String!, $clientUuid: String!) {
+  getAttendanceStats(getAttendanceStatsInput: {clientUuid: $clientUuid, userUuid: $userUuid}) {
+    week
+    month
+    year
+    allTime
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetAttendances($userUuid: String!, $startDate: String!, $endDate: String!) {
+  attendances: getAttendance(getAttendanceInput: {userUuid: $userUuid, startDate: $startDate, endDate: $endDate}) {
+    uuid
+    type
+    startTime
+    title
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetBenchmarkWorkoutHistory($workoutPartUid: String!) {
+  benchmarkWorkoutHistory(benchmarkWorkoutHistoryInput: {workoutPartUid: $workoutPartUid}) {
+    workout {
+      ...WorkoutOfDayPart
+      __typename
+    }
+    bestResult {
+      ...WorkoutScore
+      __typename
+    }
+    results {
+      ...WorkoutScore
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutOfDayPart on WorkoutOfDayParts {
+  workoutPartUid
+  description
+  scoreType
+  title
+  workoutTitle
+  athletesNotes
+  coachesNotes
+  scoreCount
+  sets
+  divisions
+  defaultReps
+  rawUnit: unit
+  media {
+    ...WorkoutMedia
+    __typename
+  }
+  score {
+    ...WorkoutScore
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutMedia on WorkoutOfDayMedia {
+  id
+  title
+  mediaUrl
+  __typename
+}
+
+fragment WorkoutScore on WorkoutLogScore {
+  id
+  division
+  rawDate: date
+  classTypeId
+  athleteDisplayName
+  athleteImageUri
+  rawUnit: unit
+  primaryScore
+  secondaryScore
+  athleteComment
+  mine
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  comments {
+    ...WorkoutComment
+    __typename
+  }
+  sets {
+    ...WorkoutSet
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutSet on LogScoreSets {
+  primaryScore
+  secondaryScore
+  __typename
+}
+
+# ---
+
+query GetBenchmarkWorkouts($benchmarkType: String, $searchString: String) {
+  benchmarks: benchmarkWorkouts(benchmarkWorkoutsInput: {benchmarkType: $benchmarkType, searchString: $searchString}) {
+    workoutUid
+    title
+    workoutTitle
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetClass($classId: String!) {
+  getClass: getCalendarItem(getCalendarItemInput: {uuid: $classId}) {
+    uuid
+    title
+    price
+    description
+    attendanceCap
+    spotsAvailable
+    isAllDay
+    registrationStartOffsetInMins: registrationStartOffset
+    registrationEndOffsetInMins: registrationEndOffset
+    registrationLateCancelOffset
+    rawStartTime: startDatetime
+    rawEndTime: endDatetime
+    location {
+      name
+      link
+      __typename
+    }
+    mainCoach {
+      ...CoachProfile
+      __typename
+    }
+    assistantCoach {
+      ...CoachProfile
+      __typename
+    }
+    registrations: attendees {
+      name: customerName
+      image: primaryImage
+      registrationTimestamp
+      waitlistPriority
+      uuid
+      status
+      userUuid
+      __typename
+    }
+    type: calendarItemType {
+      uuid
+      name
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+fragment CoachProfile on Profile {
+  userUuid
+  firstName
+  lastName
+  gender
+  primaryImage
+  __typename
+}
+
+# ---
+
+query GetClassFilters {
+  filters: getClassFilters {
+    types {
+      name: type_name
+      __typename
+    }
+    locations {
+      name
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetClasses($classDate: Date!) {
+  classes: getCalendarItems(getCalendarItemsInput: {startDate: $classDate, endDate: $classDate, calendarSessionTypeId: 2}) {
+    uuid
+    title
+    attendanceCap
+    classType: typeName
+    spotsAvailable
+    isAllDay
+    registrationStartOffset
+    registrationEndOffset
+    startTime: startDatetime
+    endTime: endDatetime
+    location {
+      name
+      __typename
+    }
+    mainCoach {
+      ...CoachProfile
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+fragment CoachProfile on Profile {
+  userUuid
+  firstName
+  lastName
+  gender
+  primaryImage
+  __typename
+}
+
+# ---
+
+query GetClientSecret($clientUuid: String!, $userUuid: String!) {
+  getClientSecret(getClientSecretInput: {clientUuid: $clientUuid, userUuid: $userUuid}) {
+    customerDetails {
+      clientSecret
+      stripeCustomer
+      acceptedPaymentMethodTypes
+      stripeAccountType
+      stripePublishableKey
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetDocuments($userUuid: String!) {
+  documents: getDocuments(getDocumentsInput: {userUuid: $userUuid}) {
+    uuid
+    title
+    signed
+    createdAt
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetEula {
+  eula: getEula {
+    eula
+    version
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetEvents($startDate: Date!, $endDate: Date!) {
+  events: getCalendarItems(getCalendarItemsInput: {startDate: $startDate, endDate: $endDate, calendarSessionTypeId: 1}) {
+    uuid
+    title
+    price
+    isAllDay
+    startTime: startDatetime
+    endTime: endDatetime
+    registrations {
+      uuid
+      userUuid
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetInvoices($page: Float!, $limit: Float!, $userUuid: String) {
+  paginatedData: getInvoices(getInvoicesInput: {page: $page, limit: $limit, userUuid: $userUuid}) {
+    page
+    limit
+    hasMore
+    total
+    invoices {
+      uuid
+      currency
+      paid
+      subtotal
+      openTimestamp
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetPaymentMethods($userUuid: String!) {
+  methods: getPaymentMethods(getPaymentMethodsInput: {userUuid: $userUuid}) {
+    uuid
+    typeFlag: billingType
+    brand: billingBrand
+    lastFour: billingLastFour
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetPreorders($userUuid: String) {
+  preorders: getPreorders(getPreordersInput: {userUuid: $userUuid}) {
+    uuid
+    name
+    startTimestamp
+    endTimestamp
+    productImage
+    purchased
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetProfiles($clientUuid: String!, $userUuid: String!) {
+  profile: getProfile(getProfileInput: {clientUuid: $clientUuid, userUuid: $userUuid}) {
+    ...ProfileFragment
+    linkedAccounts {
+      ...ProfileFragment
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+fragment ProfileFragment on Profile {
+  clientUserUuid
+  email
+  username
+  clientUuid
+  userUuid
+  parentUserId
+  firstName
+  lastName
+  birthday
+  gender
+  phone
+  address1
+  address2
+  city
+  state
+  postalCode
+  country
+  emergencyName
+  emergencyPhone
+  emergencyRelationship
+  primaryImage
+  activateTimestamp
+  membershipStatus {
+    code
+    __typename
+  }
+  subscriptions {
+    subscriptionUuid
+    status
+    active
+    startDate
+    endDate
+    totalOccurrences
+    plan
+    currentPeriodUsage {
+      limit
+      period
+      periodStart
+      periodEnd
+      checkins
+      reservations
+      lateCancels
+      waitlists
+      noShows
+      available
+      __typename
+    }
+    planObject {
+      uuid
+      name
+      allowCheckins
+      acceptedTypeUuids: planCalendarItemTypes {
+        uuid: calenderItemTypeUuid
+        __typename
+      }
+      type
+      interval
+      intervalType
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetStaticWorkoutForDay($day: Int!, $classTypeId: ID!) {
+  workoutOfDay: getStaticWorkoutForDay(input: {day: $day, classTypeUid: $classTypeId}) {
+    ...WorkoutOfDay
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutOfDay on WorkoutOfDay {
+  uid
+  id
+  origin
+  createdDate
+  publishedOn
+  rawPublishingDate: publishingDate
+  tenantId
+  title
+  updatedDate
+  version
+  workoutUid
+  classTypeId
+  notified
+  workoutState
+  imageUrl
+  imageUrlId
+  videoUrlId
+  workoutProgramGroupId
+  day
+  workoutProgramTemplateId
+  publishingTime
+  parts {
+    ...WorkoutOfDayPart
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutOfDayPart on WorkoutOfDayParts {
+  workoutPartUid
+  description
+  scoreType
+  title
+  workoutTitle
+  athletesNotes
+  coachesNotes
+  scoreCount
+  sets
+  divisions
+  defaultReps
+  rawUnit: unit
+  media {
+    ...WorkoutMedia
+    __typename
+  }
+  score {
+    ...WorkoutScore
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutMedia on WorkoutOfDayMedia {
+  id
+  title
+  mediaUrl
+  __typename
+}
+
+fragment WorkoutScore on WorkoutLogScore {
+  id
+  division
+  rawDate: date
+  classTypeId
+  athleteDisplayName
+  athleteImageUri
+  rawUnit: unit
+  primaryScore
+  secondaryScore
+  athleteComment
+  mine
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  comments {
+    ...WorkoutComment
+    __typename
+  }
+  sets {
+    ...WorkoutSet
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutSet on LogScoreSets {
+  primaryScore
+  secondaryScore
+  __typename
+}
+
+# ---
+
+query GetUpcomingReservations {
+  reservations: getUpcomingReservations {
+    id
+    uuid
+    reservationTitle
+    calendarItemId
+    calendarItemUuid
+    isActive
+    isCancelled
+    user
+    subscription
+    clientUuid
+    userId
+    clientId
+    lateCancel
+    waitlisted
+    waitlistUntilTimestamp
+    registrationTimestamp
+    orderId
+    clientUserUuid
+    rawStartTime: reservationStart
+    rawEndTime: reservationEnd
+    rawStatus: status
+    calendarItem {
+      calendarItemType {
+        name
+        __typename
+      }
+      location {
+        name
+        link
+        __typename
+      }
+      mainCoach {
+        firstName
+        lastName
+        primaryImage
+        __typename
+      }
+      assistantCoach {
+        firstName
+        lastName
+        primaryImage
+        __typename
+      }
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetWeightliftingWorkoutHistory($workoutUid: String!) {
+  weightliftingWorkoutHistory(weightliftingWorkoutHistoryInput: {workoutUid: $workoutUid}) {
+    workout {
+      ...WorkoutOfDayPart
+      __typename
+    }
+    workingMax {
+      ...WorkoutScore
+      __typename
+    }
+    results {
+      ...WorkoutScore
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutOfDayPart on WorkoutOfDayParts {
+  workoutPartUid
+  description
+  scoreType
+  title
+  workoutTitle
+  athletesNotes
+  coachesNotes
+  scoreCount
+  sets
+  divisions
+  defaultReps
+  rawUnit: unit
+  media {
+    ...WorkoutMedia
+    __typename
+  }
+  score {
+    ...WorkoutScore
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutMedia on WorkoutOfDayMedia {
+  id
+  title
+  mediaUrl
+  __typename
+}
+
+fragment WorkoutScore on WorkoutLogScore {
+  id
+  division
+  rawDate: date
+  classTypeId
+  athleteDisplayName
+  athleteImageUri
+  rawUnit: unit
+  primaryScore
+  secondaryScore
+  athleteComment
+  mine
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  comments {
+    ...WorkoutComment
+    __typename
+  }
+  sets {
+    ...WorkoutSet
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutSet on LogScoreSets {
+  primaryScore
+  secondaryScore
+  __typename
+}
+
+# ---
+
+query GetWorkoutOfDay($classDate: String!, $classTypeId: String!) {
+  workoutOfDay: getWorkoutOfDay(getWorkoutOfDayInput: {date: $classDate, classTypeUid: $classTypeId}) {
+    ...WorkoutOfDay
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutOfDay on WorkoutOfDay {
+  uid
+  id
+  origin
+  createdDate
+  publishedOn
+  rawPublishingDate: publishingDate
+  tenantId
+  title
+  updatedDate
+  version
+  workoutUid
+  classTypeId
+  notified
+  workoutState
+  imageUrl
+  imageUrlId
+  videoUrlId
+  workoutProgramGroupId
+  day
+  workoutProgramTemplateId
+  publishingTime
+  parts {
+    ...WorkoutOfDayPart
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutOfDayPart on WorkoutOfDayParts {
+  workoutPartUid
+  description
+  scoreType
+  title
+  workoutTitle
+  athletesNotes
+  coachesNotes
+  scoreCount
+  sets
+  divisions
+  defaultReps
+  rawUnit: unit
+  media {
+    ...WorkoutMedia
+    __typename
+  }
+  score {
+    ...WorkoutScore
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutMedia on WorkoutOfDayMedia {
+  id
+  title
+  mediaUrl
+  __typename
+}
+
+fragment WorkoutScore on WorkoutLogScore {
+  id
+  division
+  rawDate: date
+  classTypeId
+  athleteDisplayName
+  athleteImageUri
+  rawUnit: unit
+  primaryScore
+  secondaryScore
+  athleteComment
+  mine
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  comments {
+    ...WorkoutComment
+    __typename
+  }
+  sets {
+    ...WorkoutSet
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutSet on LogScoreSets {
+  primaryScore
+  secondaryScore
+  __typename
+}
+
+# ---
+
+query GetWorkoutPart($workoutPartId: String!, $workoutUid: String, $scoreId: Int) {
+  workoutPart: getWorkoutPart(getWorkoutPartInput: {workoutPartUid: $workoutPartId, workoutUid: $workoutUid, scoreId: $scoreId}) {
+    ...WorkoutOfDayPart
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutOfDayPart on WorkoutOfDayParts {
+  workoutPartUid
+  description
+  scoreType
+  title
+  workoutTitle
+  athletesNotes
+  coachesNotes
+  scoreCount
+  sets
+  divisions
+  defaultReps
+  rawUnit: unit
+  media {
+    ...WorkoutMedia
+    __typename
+  }
+  score {
+    ...WorkoutScore
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutMedia on WorkoutOfDayMedia {
+  id
+  title
+  mediaUrl
+  __typename
+}
+
+fragment WorkoutScore on WorkoutLogScore {
+  id
+  division
+  rawDate: date
+  classTypeId
+  athleteDisplayName
+  athleteImageUri
+  rawUnit: unit
+  primaryScore
+  secondaryScore
+  athleteComment
+  mine
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  comments {
+    ...WorkoutComment
+    __typename
+  }
+  sets {
+    ...WorkoutSet
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutSet on LogScoreSets {
+  primaryScore
+  secondaryScore
+  __typename
+}
+
+# ---
+
+query GetWorkoutScores($workoutUid: String, $classTypeId: Float, $workoutPartUid: String!, $date: String!) {
+  workoutGetScores(workoutGetScoresInput: {classTypeId: $classTypeId, date: $date, workoutPartUid: $workoutPartUid, workoutUid: $workoutUid}) {
+    scores {
+      ...WorkoutScore
+      __typename
+    }
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutScore on WorkoutLogScore {
+  id
+  division
+  rawDate: date
+  classTypeId
+  athleteDisplayName
+  athleteImageUri
+  rawUnit: unit
+  primaryScore
+  secondaryScore
+  athleteComment
+  mine
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  comments {
+    ...WorkoutComment
+    __typename
+  }
+  sets {
+    ...WorkoutSet
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutLike on LogScoreLikes {
+  id
+  rawCreatedTime: createdTime
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutAthlete on LogScoreAthlete {
+  athleteUid
+  firstName
+  lastName
+  id
+  profilePicture
+  __typename
+}
+
+fragment WorkoutComment on WorkoutComment {
+  id
+  comment
+  entityId
+  entityType
+  rawDate: date
+  status
+  media
+  mediaType
+  resourceId
+  mine
+  athlete {
+    ...WorkoutAthlete
+    __typename
+  }
+  likes {
+    ...WorkoutLike
+    __typename
+  }
+  __typename
+}
+
+fragment WorkoutSet on LogScoreSets {
+  primaryScore
+  secondaryScore
+  __typename
+}
+
+# ---
+
+query GetWorkoutTypes($classDate: String!) {
+  workoutTypes: getClassTypes(getClassTypesInput: {date: $classDate}) {
+    name
+    origin
+    uid
+    static
+    progressiveProgram
+    lastDayNum
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query GetWorkoutsUserSettings {
+  getWorkoutUserSettings {
+    lbsOrKilos
+    eulaAccepted
+    eulaAcceptedVersion
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query RetailPin {
+  response: getRetailPin {
+    pin: retailPin
+    __typename
+  }
+  __typename
+}
+
+# ---
+
+query UserScoreHistory($keyword: String!) {
+  scoreHistory: userScoreHistory(userScoreHistoryInput: {keyword: $keyword}) {
+    workoutUid
+    workoutScoreId
+    primaryScore
+    secondaryScore
+    workoutDateRaw: workoutDate
+    workoutTitle
+    workoutPartUid
+    title
+    scoreType
+    measurementUnit
+    __typename
+  }
+  __typename
+}
