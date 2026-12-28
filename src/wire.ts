@@ -102,7 +102,7 @@ export const Reservations = z.object({
       isCancelled: flag,
       lateCancel: flag,
       waitlisted: flag,
-      clientUserUuid: text,
+      user: text,
       rawStartTime: z.string(),
       rawEndTime: text,
       rawStatus: text,
@@ -184,9 +184,7 @@ export const WorkoutPart = z.object({
 });
 
 export const WorkoutOfDay = z.object({
-  workoutOfDay: z
-    .object({ uid: id, workoutUid: id, classTypeId: id, title: text, parts: list(WorkoutPart) })
-    .nullish(),
+  workoutOfDay: list(z.object({ uid: id, workoutUid: id, classTypeId: id, title: text, parts: list(WorkoutPart) })),
 });
 
 export const WorkoutPartResult = z.object({ workoutPart: WorkoutPart.nullish() });

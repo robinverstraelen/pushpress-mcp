@@ -97,6 +97,16 @@ export type HeldStatus = "reserved" | "checkedin" | "waitlisted";
 
 const squash = (status: string) => status.toLowerCase().replace(/[^a-z]/g, "");
 
+/**
+ * The plan to book with when the member named none. The app asks every time several plans qualify.
+ * A plan that lists the class type beats one with no list, such as an insurance add-on.
+ */
+export function defaultPlan(plans: Plan[], classTypeId: string): Plan | undefined {
+  const listed = plans.filter((p) => p.acceptedTypeIds.includes(classTypeId));
+  const candidates = listed.length > 0 ? listed : plans;
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
 /** The status under which someone holds a place, or null when they do not. */
 export function heldStatus(status: string): HeldStatus | null {
   const s = squash(status);
@@ -144,19 +154,19 @@ interface ScoreKind {
   format(primary: number, secondary: number, unit: string): string;
 }
 
-const withUnit = (value: number, unit: string) => (unit ? `${value} ${unit}` : `${value}`);
+const UNITS: Record<string, string> = { METRIC: "kg", IMPERIAL: "lb" };
 
 const COUNT: ScoreKind = {
   fields: ["count"],
   encode: (s) => [s.count, 0],
-  format: (p, _, unit) => withUnit(p, unit),
+  format: (p) => `${p}`,
 };
 
 const SCORE_KINDS: Record<string, ScoreKind> = {
   weight: {
     fields: ["reps", "weight"],
     encode: (s) => [s.reps, s.weight],
-    format: (p, s, unit) => `${p} reps x ${withUnit(s, unit)}`,
+    format: (p, s, unit) => `${p} reps x ${s} ${UNITS[unit] ?? unit}`.trimEnd(),
   },
   time: {
     fields: ["minutes", "seconds"],
@@ -177,8 +187,9 @@ const SCORE_KINDS: Record<string, ScoreKind> = {
 
 /** null when the part takes no score. Every unlisted score type is a plain count. */
 function scoreKind(scoreType: string): ScoreKind | null {
-  const key = squash(scoreType);
-  if (key === "" || key === "noscore" || key === "commentonly") return null;
+  // The app knows two spellings of each type, such as "Rounds/Reps" and "FOR_ROUNDS_REPS".
+  const key = squash(scoreType).replace(/^for/, "");
+  if (["", "noscore", "notscored", "commentonly", "comment"].includes(key)) return null;
   return SCORE_KINDS[key] ?? COUNT;
 }
 

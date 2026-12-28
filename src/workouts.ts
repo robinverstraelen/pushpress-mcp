@@ -46,14 +46,14 @@ export class Workouts {
     const { workoutTypes } = await this.api.query("GetWorkoutTypes", { classDate: day }, wire.WorkoutTypes);
     const wanted = workoutTypes.filter((t) => !classType || t.name.toLowerCase() === classType.toLowerCase());
     const found = await inBatches(wanted, async (type) => {
-      const { workoutOfDay: w } = await this.api.query(
+      const { workoutOfDay } = await this.api.query(
         "GetWorkoutOfDay",
         { classDate: day, classTypeId: type.uid },
         wire.WorkoutOfDay,
       );
-      if (!w || w.parts.length === 0) return [];
-      return [
-        {
+      return workoutOfDay
+        .filter((w) => w.parts.length > 0)
+        .map((w) => ({
           class_type: type.name,
           class_type_id: w.classTypeId || type.uid,
           workout_id: w.workoutUid || w.uid,
@@ -70,8 +70,7 @@ export class Workouts {
             ...(p.coachesNotes && { coaches_notes: p.coachesNotes }),
             ...(p.score && { my_score: showResult(p.score, p) }),
           })),
-        },
-      ];
+        }));
     });
     return { date: day, workouts: found.flat() };
   }

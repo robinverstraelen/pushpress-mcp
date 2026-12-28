@@ -36,12 +36,10 @@ export class Member {
 
   /** My own live reservations. Linked family members' rows are left out. */
   async #reservations() {
-    const [profile, { reservations }] = await Promise.all([
-      this.#profile(),
-      this.api.query("GetUpcomingReservations", {}, wire.Reservations),
-    ]);
+    const { userUuid } = await this.api.session();
+    const { reservations } = await this.api.query("GetUpcomingReservations", {}, wire.Reservations);
     return reservations
-      .filter((r) => !r.clientUserUuid || r.clientUserUuid === profile.clientUserUuid)
+      .filter((r) => r.user === userUuid)
       .filter((r) => !r.isCancelled && !r.lateCancel && !rules.isCancelledStatus(r.rawStatus))
       .map((r) => ({
         reservation_id: r.uuid || r.id,
@@ -196,7 +194,17 @@ export class Member {
     return this.#exclusive(async () => {
       const [clock, cls, profile] = await Promise.all([gymClock(this.api), this.#class(classId), this.#profile()]);
       const held = myRegistration(cls, profile.userUuid);
-      if (held) return { already: true, status: held.status, reservation_id: held.reservationId, class: summary(cls) };
+      if (held)
+        return {
+          already: true,
+          status: held.status,
+          reservation_id: held.reservationId,
+          class: summary(cls),
+          ...(held.status === "waitlisted" &&
+            waitlistMins === undefined && {
+              note: "You are on the waitlist, not booked. To take a free spot, cancel the waitlist place first, then book.",
+            }),
+        };
 
       const refuse = (why: string) => new PushPressError(`Not ${waitlistMins === undefined ? "booked" : "waitlisted"}: ${why}`);
       const window = windowOf(cls, clock);
@@ -215,6 +223,7 @@ export class Member {
           `you have unsigned documents (${unsigned.map((d) => d.title).join(", ")}). Sign them in the gym's app first.`,
         );
 
+      const classTypeId = cls.type?.uuid ?? "";
       const eligibility = rules.eligiblePlans(
         profile.subscriptions.map((s) => ({
           id: s.subscriptionUuid,
@@ -223,11 +232,11 @@ export class Member {
           allowCheckins: s.planObject?.allowCheckins ?? false,
           acceptedTypeIds: s.planObject?.acceptedTypeUuids.map((t) => t.uuid) ?? [],
         })),
-        cls.type?.uuid ?? "",
+        classTypeId,
       );
       if (!eligibility.ok) throw refuse(`${eligibility.reason}. Ask the gym about your membership.`);
       const { plans } = eligibility;
-      const plan = planId ? plans.find((p) => p.id === planId) : plans.length === 1 ? plans[0] : undefined;
+      const plan = planId ? plans.find((p) => p.id === planId) : rules.defaultPlan(plans, classTypeId);
       if (!plan) {
         const choices = plans.map((p) => `${p.id} (${p.name})`).join(", ");
         throw refuse(
@@ -377,7 +386,7 @@ export class Member {
       types: types.map((t) => ({
         id: t.uuid,
         name: t.name,
-        duration_minutes: t.duration,
+        duration_minutes: t.duration === null ? null : t.duration / 60,
         credits: counts.find((c) => c.appointmentTypeUuid === t.uuid)?.count ?? 0,
       })),
       history: history.map((h) => ({

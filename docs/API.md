@@ -31,7 +31,7 @@ Offsets are minutes added to the class start, so they are zero or negative.
 - A cancellation is late after start + `registrationLateCancelOffset`. The app warns that a late cancellation "may result in a fee or loss of session credit".
 - Check-in is possible only on the day of the class, until class end + max(30, `registrationEndOffset` - class length) minutes.
 - `spotsAvailable` of `null` means no limit. At 0 or below, the app offers the waitlist instead.
-- A plan (subscription) can book a class when its `status` is not `paused`, `planObject.allowCheckins` is true, and `planObject.acceptedTypeUuids` is empty or contains the class `type.uuid`. If every plan has status `alert`, the app refuses to book. If several plans qualify, the app asks the member to choose.
+- A plan (subscription) can book a class when its `status` is not `paused`, `planObject.allowCheckins` is true, and `planObject.acceptedTypeUuids` is empty or contains the class `type.uuid`. If every plan has status `alert`, the app refuses to book. If several plans qualify, the app asks the member to choose. This server first prefers a plan that lists the class type over one with an empty list, and asks only if that leaves a tie.
 - The app refuses to book while `GetDocuments` returns a document with `signed: false`.
 - `createReservation` takes `clientUserUuid` from the profile and `subscriptionUuid` from the chosen plan. `source` is optional.
 - `waitlistExpirationMins` is chosen in the app from 0 to 9 hours plus 0, 15, 30 or 45 minutes.
@@ -50,4 +50,4 @@ Offsets are minutes added to the class start, so they are zero or negative.
 | Completion | 1 for done, 0 for not done | not used |
 | Reps, Calories and other counts | count | not used |
 
-Weight and Reps are confirmed against live scores. The rest comes from reading the web client.
+`unit` is `METRIC` or `IMPERIAL`. PushPress also sends it for Reps, where it means nothing. Weight and Reps are confirmed against live scores. The rest comes from reading the web client.

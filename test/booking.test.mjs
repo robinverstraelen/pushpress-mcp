@@ -45,6 +45,18 @@ test("each book_class refusal explains itself and sends no mutation", async (t) 
   });
 });
 
+test("a plan that lists the class type is used before one that covers everything", async (t) => {
+  const { fake, connect } = await setup(t);
+  const open = klass("open", FUTURE);
+  fake.add(open);
+  const listed = { name: "Monthly", allowCheckins: true, acceptedTypeUuids: [{ uuid: open.typeUuid }] };
+  fake.state.plans = [plan("insurance"), plan("monthly", { planObject: listed })];
+  const mcp = await connect();
+
+  assert.equal((await mcp.ok("book_class", { class_id: "open" })).plan, "Monthly");
+  assert.equal(fake.calls("CreateReservation")[0].variables.subscriptionUuid, "monthly");
+});
+
 test("booking twice, even at once, sends one mutation", async (t) => {
   const { fake, connect } = await setup(t);
   fake.add(klass("open", FUTURE));

@@ -70,7 +70,7 @@ export async function fakePushPress() {
     classes: new Map(),
     plans: [plan("sub-1")],
     documents: [],
-    part: { workoutPartUid: "part-1", scoreType: "Weight", title: "Back squat", rawUnit: "kg" },
+    part: { workoutPartUid: "part-1", scoreType: "Weight", title: "Back squat", rawUnit: "METRIC" },
     logins: 0,
     validTokens: new Set(),
     calls: [],
@@ -127,7 +127,8 @@ export async function fakePushPress() {
           uuid: r.uuid,
           reservationTitle: c.title,
           calendarItemUuid: c.uuid,
-          clientUserUuid: "client-user-me",
+          user: ME,
+          clientUserUuid: null,
           waitlisted: r.status === "waitlisted",
           rawStatus: r.status,
           rawStartTime: c.start,
@@ -144,7 +145,7 @@ export async function fakePushPress() {
     GetWorkoutTypes: () => ({ workoutTypes: [{ name: "CrossFit", uid: "11" }, { name: "Open gym", uid: "12" }] }),
     GetWorkoutOfDay: ({ classTypeId }) => ({
       workoutOfDay:
-        classTypeId === "11" ? { workoutUid: "w-1", classTypeId: 11, title: "Monday", parts: [state.part] } : null,
+        classTypeId === "11" ? [{ workoutUid: "w-1", classTypeId: 11, title: "Monday", parts: [state.part] }] : [],
     }),
     GetWorkoutPart: () => ({ workoutPart: state.part }),
     GetWorkoutScores: () => ({
@@ -154,7 +155,7 @@ export async function fakePushPress() {
     }),
     WorkoutLogScore: (v) => ({ workoutLogScore: { id: 2, division: v.division, ...v.sets[0], sets: v.sets } }),
     UserScoreHistory: () => ({
-      scoreHistory: [{ primaryScore: 5, secondaryScore: 100, scoreType: "Weight", measurementUnit: "kg", workoutDateRaw: "2026-01-02T00:00:00.000Z" }],
+      scoreHistory: [{ primaryScore: 5, secondaryScore: 100, scoreType: "Weight", measurementUnit: "METRIC", workoutDateRaw: "2026-01-02T00:00:00.000Z" }],
     }),
     GetBenchmarkWorkouts: () => ({ benchmarks: [{ workoutUid: "fran", title: "Fran" }] }),
     GetEvents: () => ({
@@ -162,7 +163,7 @@ export async function fakePushPress() {
     }),
     GetAttendances: () => ({ attendances: [{ type: "class", title: "CrossFit", startTime: "2026-01-02T07:00:00.000Z" }] }),
     GetAttendanceStats: () => ({ getAttendanceStats: { week: 1, month: 2, year: 3, allTime: 4 } }),
-    AppointmentTypes: () => ({ types: [{ uuid: "apt", name: "PT", duration: 60 }] }),
+    AppointmentTypes: () => ({ types: [{ uuid: "apt", name: "PT", duration: 3600 }] }),
     AppointmentHistory: () => ({ history: [] }),
     AppointmentCreditCounts: () => ({ counts: [{ appointmentTypeUuid: "apt", count: 2 }] }),
     AppointmentTypeSchedule: () => {

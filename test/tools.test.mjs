@@ -19,7 +19,7 @@ test("scores are encoded by the part's score type", async (t) => {
   assert.deepEqual(await log("Time", { minutes: 12, seconds: 5 }), [pair(12, 5), "12:05"]);
   assert.deepEqual(await log("Rounds/Reps", { rounds: 7, reps: 3 }), [pair(7, 3), "7 rounds + 3 reps"]);
   assert.deepEqual(await log("Completion", { done: true }), [pair(1, 0), "done"]);
-  assert.deepEqual(await log("Calories", { count: 80 }), [pair(80, 0), "80 kg"]);
+  assert.deepEqual(await log("Calories", { count: 80 }), [pair(80, 0), "80"]);
 
   const sent = fake.calls("WorkoutLogScore").length;
   const rejected = (scoreType, set) => {
@@ -51,7 +51,8 @@ test("the read tools answer in compact form without contact details", async (t) 
   assert.equal((await mcp.ok("find_benchmarks", { search: "fr" })).benchmarks[0].title, "Fran");
   assert.equal((await mcp.ok("list_events", { from: "2031-05-01", to: "2031-05-02" })).events[0].i_am_registered, true);
   assert.equal((await mcp.ok("get_attendance", { from: "2026-01-01", to: "2026-02-01" })).stats.allTime, 4);
-  assert.equal((await mcp.ok("list_appointments")).types[0].credits, 2);
+  const [appointment] = (await mcp.ok("list_appointments")).types;
+  assert.deepEqual([appointment.credits, appointment.duration_minutes], [2, 60]);
   assert.deepEqual(await mcp.ok("list_appointment_slots", { appointment_type_id: "apt", date: "2031-05-01" }), { slots: [] });
   assert.match(await mcp.fail("list_events", { from: "2031-01-01", to: "2031-06-01" }), /60 days/);
 
